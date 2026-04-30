@@ -1,0 +1,22 @@
+# 3. Scale-up web infrastructure
+
+## Infrastructure Overview
+In this configuration, we have moved away from "all-in-one" servers to a multi-node architecture where each component (Web Server, Application Server, and Database) runs on its own dedicated server. We have also added a second Load Balancer to create a cluster.
+
+## Specifics and Explanations
+
+### Why additional elements were added?
+*   **Load Balancer Cluster (2x HAproxy):** We added a second Load Balancer to eliminate the Single Point of Failure (SPOF) at the entry point. By configuring them as a cluster, if the primary Load Balancer fails, the second one takes over immediately (Failover).
+*   **Split Components (Dedicated Servers):** 
+    *   **Web Server (Nginx):** By moving Nginx to its own server, it can focus entirely on handling incoming connections and serving static content without competing for RAM with the database.
+    *   **Application Server:** A dedicated server for the code allows for more complex processing power and makes it easier to scale the application logic independently of the web server.
+    *   **Database Server (MySQL):** Moving the database to a separate server is critical for performance and security. It ensures that data processing doesn't slow down the website's responsiveness and allows for stricter firewall rules.
+
+### Benefits of this Infrastructure
+*   **Improved Scalability:** You can now scale each layer independently. If your database is slow, you can upgrade just the database server without touching the web servers.
+*   **Performance:** Each server's CPU and RAM are dedicated to one specific task, reducing resource contention.
+*   **Better Security:** The Database server can be placed in a private network, only accessible by the Application server, making it much harder to hack.
+
+## Remaining Issues
+*   **Complexity:** Managing multiple servers is more difficult and requires automated configuration management (like Ansible or Puppet).
+*   **Cost:** Running many specialized servers is more expensive than running a few "all-in-one" servers.
