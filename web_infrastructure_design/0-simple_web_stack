@@ -1,0 +1,18 @@
+# 0. Simple web stack
+
+## Infrastructure Overview
+This infrastructure consists of a single server identified by the IP address 8.8.8.8. It hosts the website accessible via www.foobar.com.
+
+## Components and Roles
+*   **Server:** A computer that provides resources and services to clients.
+*   **Domain Name:** A human-readable address (foobar.com) for the server's IP.
+*   **DNS Record:** The 'www' record is an A record pointing to 8.8.8.8.
+*   **Web Server (Nginx):** Handles HTTP requests and delivers content to the user.
+*   **Application Server:** Processes the application logic and dynamic content.
+*   **Database (MySQL):** Stores and manages data for the application.
+*   **Communication:** The server communicates with the user's computer via HTTP/HTTPS.
+
+## Issues with this Infrastructure
+*   **SPOF (Single Point of Failure):** If the server fails, the entire site goes down.
+*   **Downtime:** Maintenance or updates require restarting services, causing temporary unavailability.
+*   **No Scalability:** A single server cannot handle a high volume of traffic efficiently.
