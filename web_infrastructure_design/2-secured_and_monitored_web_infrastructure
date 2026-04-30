@@ -1,0 +1,23 @@
+# 2. Secured and monitored web infrastructure
+
+## Infrastructure Overview
+This infrastructure builds upon the previous design by adding security layers and health tracking. It includes 3 firewalls (one for each server), an SSL certificate for HTTPS, and 3 monitoring clients.
+
+## Specifics and Explanations
+
+### Why additional elements were added?
+*   **Firewalls:** Added to protect the servers from unauthorized access and malicious attacks by controlling incoming and outgoing traffic.
+*   **SSL Certificate:** Added to encrypt the communication between the user's browser and the web server, ensuring data privacy.
+*   **Monitoring Clients:** Added to collect performance metrics (CPU, memory, traffic) and alert us if something goes wrong.
+
+### Key Concepts
+*   **What are firewalls for?** They act as a security barrier that filters network traffic based on predefined rules, allowing only legitimate requests (like port 80/443) and blocking others.
+*   **Why HTTPS?** Traffic is served over HTTPS to protect sensitive data (like passwords or credit card info) from being intercepted by hackers (Man-in-the-Middle attacks).
+*   **What is monitoring used for?** It is used to observe the health of the system, identify bottlenecks, and receive alerts before a failure causes downtime.
+*   **How monitoring data is collected?** Monitoring clients (agents) installed on the servers push system metrics or logs to a central service (like SumoLogic or Prometheus) for analysis.
+*   **Monitoring Web Server QPS:** To monitor Queries Per Second, you must configure the web server (Nginx) to log every request and then use a monitoring tool to parse these logs and count the number of requests occurring each second.
+
+## Issues with this Infrastructure
+*   **Terminating SSL at the Load Balancer:** If SSL is decrypted at the load balancer, the traffic between the load balancer and the backend servers is unencrypted (plain HTTP), which could be a security risk in a compromised internal network.
+*   **Single MySQL Write Server:** While we have redundancy for the web servers, having only one MySQL server capable of writes means we still have a SPOF for database updates. If it fails, the site becomes "read-only."
+*   **Servers with identical components:** Running the database, web server, and application server on the same machine competes for resources (RAM/CPU). If the database uses all the memory, the web server might crash.
