@@ -1,0 +1,31 @@
+# 1. Distributed web infrastructure
+
+## Infrastructure Overview
+This infrastructure consists of three servers:
+1. One Load Balancer (HAproxy) to distribute incoming traffic.
+2. Two Web/Application servers (Nginx, App Server, Code Base, MySQL) to handle requests.
+
+## Specifics and Explanations
+
+### Why additional elements were added?
+*   **Load Balancer (HAproxy):** Added to distribute the workload across multiple servers, preventing any single server from becoming overwhelmed.
+*   **Additional Server:** Added to provide redundancy. If one server fails, the other can still serve the website, reducing downtime.
+
+### Load Balancer Algorithm
+*   **Algorithm:** Round Robin.
+*   **How it works:** The Load Balancer distributes requests sequentially. The first request goes to Server 1, the second to Server 2, the third back to Server 1, and so on. This ensures an even distribution of traffic.
+
+### Load Balancer Setup: Active-Active
+*   **Active-Active:** In this setup, the Load Balancer is actively distributing traffic to all available backend servers simultaneously.
+*   **Difference:** In **Active-Active**, all servers work at the same time. In **Active-Passive**, only one server is active while the other stays on standby, only taking over if the primary one fails.
+
+### Database Primary-Replica (Master-Slave) Cluster
+*   **How it works:** One server acts as the **Primary (Master)** and the other as the **Replica (Slave)**. The Primary node handles all write operations, while the Replica node synchronizes data from the Primary.
+*   **Difference in Application:**
+    *   **Primary node:** Handles all **Write** requests (inserting or updating data).
+    *   **Replica node:** Handles **Read** requests (fetching data), which reduces the load on the Primary node.
+
+## Issues with this Infrastructure
+*   **SPOF (Single Point of Failure):** The Load Balancer itself is a SPOF. If HAproxy fails, the entire system becomes inaccessible. Also, if the Primary database fails, the site might lose the ability to write data.
+*   **Security Issues:** There is no **Firewall** to block unauthorized traffic and no **HTTPS** (SSL certificate) to encrypt data between the user and the server.
+*   **No Monitoring:** There is no system to track server health, CPU usage, or errors. We won't know if a server is down until users complain.
